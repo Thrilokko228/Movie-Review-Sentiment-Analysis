@@ -1,0 +1,13 @@
+﻿venv/
+.venv/
+.git/
+.gitignore
+__pycache__/
+*.py[cod]
+dataset/
+notebooks/
+*.csv
+*.npz
+.env
+.streamlit/secrets.toml
+*.log

@@ -1,0 +1,25 @@
+﻿# Python virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local datasets and generated matrices
+dataset/
+*.csv
+*.npz
+
+# Secrets and environment variables
+.env
+.streamlit/secrets.toml
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
