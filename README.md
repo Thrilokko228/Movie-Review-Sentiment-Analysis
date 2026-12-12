@@ -1,4 +1,4 @@
-﻿---
+---
 title: Movie Review Sentiment Analyzer
 emoji: 🎬
 colorFrom: blue
@@ -28,59 +28,40 @@ An interactive Machine Learning application that predicts whether a movie review
 | Dataset | IMDb Movie Reviews |
 | Text Features | TF-IDF |
 | Classification | Logistic Regression |
-| Training Accuracy | 94.88% |
-| Test Accuracy | 89.91% |
 | Interface | Streamlit |
 | Deployment | Docker / Hugging Face Spaces |
 
-## How It Works
+## Run locally
 
-1. Enter a movie review.
-2. The application cleans the text.
-3. TF-IDF converts text into numerical features.
-4. Logistic Regression predicts sentiment probabilities.
-5. The application classifies the review using a 60% positive threshold.
-
-## Run Locally
-
-Install dependencies:
-
-```bash
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 pip install -r requirements.txt
-```
-
-Start the application:
-
-```bash
 streamlit run app.py
 ```
 
-## Project Structure
+The checked-in model and vectorizer allow the app to start without downloading the dataset.
 
-```text
-Movie_Review_Sentiment_Analysis/
-├── dataset/
-├── models/
-│   ├── sentiment_model.pkl
-│   └── tfidf_vectorizer.pkl
-├── src/
-│   ├── preprocessing.py
-│   ├── train.py
-│   ├── evaluate.py
-│   └── predict.py
-├── app.py
-├── requirements.txt
-├── Dockerfile
-└── README.md
+## Rebuild the model from scratch
+
+The dataset and intermediate feature files are generated locally and are not committed to this repository. To rebuild the model, run these commands from the repository root:
+
+```powershell
+python download_dataset.py
+python src/apply_preprocessing.py
+python src/vectorize.py
+python src/train.py
+python src/evaluate.py
 ```
+
+The retraining workflow downloads the IMDb dataset, creates cleaned CSV files, fits TF-IDF on the training split only, transforms the test split, trains Logistic Regression and evaluates the held-out test data.
 
 ## Dataset
 
 IMDb movie reviews dataset from Stanford NLP:
 https://huggingface.co/datasets/stanfordnlp/imdb
 
-## Model Performance
-
-Test accuracy: 89.91%
+## Important
 
 This is an educational Machine Learning project. Predictions are estimates and may not always reflect the actual meaning of a review.
